@@ -328,3 +328,160 @@ body {
   50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
 }
 .pulse-gold { animation: pulse-gold 2.5s ease-in-out infinite; }
+
+/* =============================================
+   RESPONSIVE SPACING & LAYOUT IMPROVEMENTS
+   ============================================= */
+
+/* Consistent section padding at all breakpoints */
+.section-py {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+@media (min-width: 768px) {
+  .section-py {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-py {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* Prevent overflow on all devices */
+*, *::before, *::after {
+  max-width: 100%;
+}
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+/* Keep fixed-height images working */
+img.object-cover, video.object-cover {
+  height: revert;
+}
+
+/* Minimum tap target for all interactive elements on mobile */
+@media (max-width: 768px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* Override for inline badges / decorative anchors */
+  .badge-gold, .star-filled, .star-empty {
+    min-height: unset;
+    min-width: unset;
+  }
+}
+
+/* Grid cards: equal heights via auto-rows */
+.grid-cards {
+  display: grid;
+  align-items: stretch;
+}
+.grid-cards > * {
+  height: 100%;
+}
+
+/* Section header subtitle: comfortable max-width at each breakpoint */
+.section-subtitle {
+  font-family: var(--font-inter);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  line-height: 1.75;
+}
+@media (max-width: 640px) {
+  .section-subtitle {
+    font-size: 0.9375rem;
+    max-width: 100%;
+  }
+}
+
+/* Section title responsive scaling */
+.section-title {
+  font-family: var(--font-cormorant);
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+/* Section label */
+.section-label {
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Luxury input: ensure proper sizing on iOS (prevent zoom) */
+.luxury-input {
+  font-size: 1rem; /* >= 16px prevents iOS zoom on focus */
+}
+@media (min-width: 640px) {
+  .luxury-input {
+    font-size: 0.9rem;
+  }
+}
+
+/* Gallery masonry column adjustments */
+@media (max-width: 480px) {
+  .columns-1 {
+    columns: 1;
+  }
+}
+@media (min-width: 481px) and (max-width: 767px) {
+  .sm\:columns-2 {
+    columns: 2;
+  }
+}
+
+/* Amenity grid: 2 cols on mobile, 4 on tablet+ */
+@media (max-width: 480px) {
+  .amenity-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.125rem;
+  }
+}
+
+/* Swiper: ensure pagination doesn't overflow on mobile */
+.swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Hero section: safe area on very small screens */
+@media (max-width: 380px) {
+  .font-cormorant.text-4xl {
+    font-size: 2rem;
+  }
+}
+
+/* Gold divider centering */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: 0 auto;
+}
+
+/* Smooth focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Container width safety on ultra-wide screens */
+@media (min-width: 1920px) {
+  .max-w-7xl {
+    max-width: 1400px;
+  }
+}

@@ -51,8 +51,8 @@ export default function Cart() {
 
   return (
     <div className="bg-[#0B1120] pt-28 min-h-screen">
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
           <div className="mb-10">
             <span className="section-label block mb-2">Checkout</span>
             <h1 className="font-cormorant text-4xl md:text-5xl text-white font-bold">

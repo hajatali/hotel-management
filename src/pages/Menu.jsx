@@ -85,7 +85,7 @@ export default function Menu() {
                   className="luxury-card rounded-xl overflow-hidden group flex flex-col h-full"
                 >
                   {/* Image */}
-                  <div className="relative overflow-hidden h-48">
+                  <div className="relative overflow-hidden h-52 shrink-0">
                     <img
                       src={item.image}
                       alt={item.name}

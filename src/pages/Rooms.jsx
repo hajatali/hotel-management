@@ -117,10 +117,10 @@ export default function Rooms() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.05 }}
-                  className="luxury-card rounded-xl overflow-hidden flex flex-col md:flex-row group"
+                  className="luxury-card rounded-xl overflow-hidden flex flex-col md:flex-row group h-full"
                 >
                   {/* Image */}
-                  <div className="relative md:w-56 flex-shrink-0 overflow-hidden">
+                  <div className="relative md:w-64 flex-shrink-0 overflow-hidden">
                     <img
                       src={room.image}
                       alt={room.name}
@@ -129,7 +129,7 @@ export default function Rooms() {
                     <div className="absolute top-3 right-3 badge-gold text-xs">${room.price}<span className="font-normal">/night</span></div>
                   </div>
                   {/* Info */}
-                  <div className="flex-1 p-6 space-y-4">
+                  <div className="flex-1 p-6 space-y-4 flex flex-col">
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="font-playfair text-xl text-white font-semibold">{room.name}</h3>
@@ -141,7 +141,7 @@ export default function Rooms() {
                       <p className="text-[#64748B] text-sm mt-2 line-clamp-2">{room.description}</p>
                     </div>
                     {/* Details */}
-                    <div className="flex flex-wrap gap-3 text-xs text-[#94A3B8]">
+                    <div className="flex flex-wrap gap-3 text-xs text-[#94A3B8] pt-2 border-t border-[#D4AF37]/10">
                       <span className="flex items-center gap-1"><FaUsers className="text-[#D4AF37]" /> {room.capacity} Guests</span>
                       <span className="flex items-center gap-1"><FaBed className="text-[#D4AF37]" /> {room.bed}</span>
                       <span className="flex items-center gap-1"><FaRulerCombined className="text-[#D4AF37]" /> {room.size}</span>
@@ -154,7 +154,7 @@ export default function Rooms() {
                         return (
                           <span
                             key={key}
-                            className={`flex items-center gap-1 text-xs px-2 py-1 rounded-full ${
+                            className={`flex items-center gap-1 text-[10px] px-2 py-1 rounded-full ${
                               val ? 'bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20' : 'bg-white/5 text-[#475569]'
                             }`}
                           >
@@ -164,7 +164,7 @@ export default function Rooms() {
                         );
                       })}
                     </div>
-                    <Link to="/booking" className="btn-primary text-xs justify-center w-full mt-2">
+                    <Link to="/booking" className="btn-primary text-xs justify-center w-full mt-auto pt-3">
                       Book Now — ${room.price}/night
                     </Link>
                   </div>

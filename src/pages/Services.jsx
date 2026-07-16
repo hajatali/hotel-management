@@ -79,7 +79,7 @@ export default function Services() {
                 transition={{ duration: 0.5, delay: i * 0.05 }}
                 className="luxury-card rounded-xl overflow-hidden group h-full flex flex-col"
               >
-                <div className="relative h-52 overflow-hidden flex-shrink-0">
+                <div className="relative h-60 overflow-hidden flex-shrink-0">
                   <img
                     src={service.image}
                     alt={service.name}

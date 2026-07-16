@@ -176,8 +176,8 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════ STATS ═══════════════════ */}
-      <section className="relative bg-gradient-to-r from-[#0B1120] via-[#1E293B] to-[#0B1120] border-y border-[#D4AF37]/10 py-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <section className="relative bg-gradient-to-r from-[#0B1120] via-[#1E293B] to-[#0B1120] border-y border-[#D4AF37]/10 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((s, i) => (
             <motion.div
               key={i}
@@ -212,9 +212,9 @@ export default function Home() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="luxury-card rounded-xl overflow-hidden group"
+                className="luxury-card rounded-xl overflow-hidden group flex flex-col h-full"
               >
-                <div className="relative overflow-hidden h-56">
+                <div className="relative overflow-hidden h-60 shrink-0">
                   <img
                     src={room.image}
                     alt={room.name}
@@ -227,16 +227,16 @@ export default function Home() {
                     <span className="text-white text-xs ml-1">{room.rating}</span>
                   </div>
                 </div>
-                <div className="p-6 space-y-3">
+                <div className="p-6 space-y-4 flex-1 flex flex-col">
                   <h3 className="font-playfair text-xl text-white font-semibold">{room.name}</h3>
                   <p className="text-[#64748B] text-sm line-clamp-2">{room.description}</p>
-                  <div className="flex items-center gap-4 text-xs text-[#94A3B8] pt-1">
+                  <div className="flex items-center gap-4 text-xs text-[#94A3B8] pt-2">
                     <span>👤 {room.capacity} Guests</span>
                     <span>🛏 {room.bed}</span>
                     <span>📐 {room.size}</span>
                   </div>
-                  <Link to="/booking" className="btn-primary w-full justify-center mt-3 text-xs">
-                    Book Now <FaArrowRight className="text-xs" />
+                  <Link to="/booking" className="btn-primary w-full justify-center mt-auto text-xs">
+                    Book Now <FaArrowRight className="text-xs ml-2" />
                   </Link>
                 </div>
               </motion.div>
@@ -328,22 +328,22 @@ export default function Home() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="luxury-card rounded-xl overflow-hidden group"
+                className="luxury-card rounded-xl overflow-hidden group flex flex-col h-full"
               >
-                <div className="relative overflow-hidden h-44">
+                <div className="relative overflow-hidden h-48 shrink-0">
                   <img
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute top-2 right-2 badge-gold text-xs">{item.category}</div>
+                  <div className="absolute top-3 right-3 badge-gold text-xs">{item.category}</div>
                 </div>
-                <div className="p-4 space-y-2">
-                  <h3 className="font-playfair text-white font-semibold">{item.name}</h3>
-                  <p className="text-[#64748B] text-xs line-clamp-2">{item.description}</p>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[#D4AF37] font-bold">${item.price}</span>
+                <div className="p-5 space-y-3 flex-1 flex flex-col">
+                  <h3 className="font-playfair text-lg text-white font-semibold">{item.name}</h3>
+                  <p className="text-[#64748B] text-sm line-clamp-2">{item.description}</p>
+                  <div className="flex items-center justify-between pt-3 mt-auto">
+                    <span className="text-[#D4AF37] font-bold text-lg">${item.price}</span>
                     <StarRating rating={item.rating} size="sm" />
                   </div>
                 </div>
@@ -426,15 +426,15 @@ export default function Home() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className={`relative rounded-xl overflow-hidden border border-[#D4AF37]/10 group`}
+                className={`relative rounded-xl overflow-hidden border border-[#D4AF37]/10 group min-h-[340px] flex flex-col`}
               >
-                <img src={offer.image} alt={offer.title} className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div className={`absolute inset-0 bg-gradient-to-t ${offer.color} from-[#0B1120] via-[#0B1120]/50`} />
-                <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                  <span className="badge-gold text-xs mb-3 self-start">{offer.saving}</span>
-                  <h3 className="font-playfair text-white text-xl font-semibold mb-2">{offer.title}</h3>
-                  <p className="text-[#94A3B8] text-sm mb-4">{offer.desc}</p>
-                  <Link to="/booking" className="btn-primary text-xs justify-center">
+                <img src={offer.image} alt={offer.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className={`absolute inset-0 bg-gradient-to-t ${offer.color} from-[#0B1120] via-[#0B1120]/70 to-transparent`} />
+                <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                  <span className="badge-gold text-xs mb-4 self-start bg-[#0B1120]/50 backdrop-blur-sm">{offer.saving}</span>
+                  <h3 className="font-playfair text-white text-2xl font-semibold mb-3">{offer.title}</h3>
+                  <p className="text-[#CBD5E1] text-sm mb-6 leading-relaxed line-clamp-2">{offer.desc}</p>
+                  <Link to="/booking" className="btn-primary text-xs justify-center w-max">
                     Book Now
                   </Link>
                 </div>
@@ -452,7 +452,7 @@ export default function Home() {
             title="Glimpses of Grandeur"
             subtitle="A visual journey through our world-class facilities and unforgettable experiences."
           />
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-3" style={{ gridAutoRows: '152px' }}>
             {[
               'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80',
               'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80',
@@ -470,12 +470,12 @@ export default function Home() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className={`overflow-hidden rounded-lg group cursor-pointer ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+                className={`overflow-hidden rounded-lg group cursor-pointer ${i === 0 ? 'md:col-span-2 md:row-span-2 col-span-2' : ''}`}
               >
                 <img
                   src={img}
                   alt={`Gallery ${i}`}
-                  className={`w-full object-cover group-hover:scale-110 transition-transform duration-700 ${i === 0 ? 'h-80' : 'h-36'}`}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
               </motion.div>
             ))}

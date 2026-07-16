@@ -168,15 +168,15 @@ export default function About() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="luxury-card rounded-xl p-6 text-center space-y-4"
+                className="luxury-card rounded-xl p-6 text-center space-y-4 flex flex-col h-full"
               >
-                <div className="w-14 h-14 mx-auto bg-gradient-to-br from-[#D4AF37]/20 to-[#D4AF37]/5 border border-[#D4AF37]/30 rounded-xl flex items-center justify-center">
+                <div className="w-14 h-14 shrink-0 mx-auto bg-gradient-to-br from-[#D4AF37]/20 to-[#D4AF37]/5 border border-[#D4AF37]/30 rounded-xl flex items-center justify-center">
                   <award.icon className="text-[#D4AF37] text-2xl" />
                 </div>
-                <div>
+                <div className="flex-1 flex flex-col">
                   <h4 className="font-playfair text-white font-semibold text-lg">{award.title}</h4>
-                  <div className="badge-gold text-xs mx-auto mt-2 inline-flex">{award.year}</div>
-                  <p className="text-[#64748B] text-xs mt-2">{award.desc}</p>
+                  <div className="badge-gold text-xs mx-auto mt-3 mb-2 inline-flex">{award.year}</div>
+                  <p className="text-[#64748B] text-xs mt-auto">{award.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -197,9 +197,9 @@ export default function About() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="luxury-card rounded-xl overflow-hidden group text-center"
+                className="luxury-card rounded-xl overflow-hidden group text-center flex flex-col h-full"
               >
-                <div className="relative h-60 overflow-hidden">
+                <div className="relative h-60 shrink-0 overflow-hidden">
                   <img
                     src={member.image}
                     alt={member.name}
@@ -207,11 +207,11 @@ export default function About() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent" />
                 </div>
-                <div className="p-5 space-y-2">
+                <div className="p-6 space-y-3 flex-1 flex flex-col">
                   <h4 className="font-playfair text-white font-semibold text-lg">{member.name}</h4>
-                  <div className="badge-gold text-xs">{member.role}</div>
-                  <p className="text-[#64748B] text-xs leading-relaxed">{member.bio}</p>
-                  <p className="text-[#D4AF37] text-xs font-medium">{member.specialty}</p>
+                  <div className="badge-gold text-xs mx-auto">{member.role}</div>
+                  <p className="text-[#64748B] text-xs leading-relaxed flex-1">{member.bio}</p>
+                  <p className="text-[#D4AF37] text-xs font-medium pt-2 border-t border-[#D4AF37]/10 mt-auto">{member.specialty}</p>
                 </div>
               </motion.div>
             ))}

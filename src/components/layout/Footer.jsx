@@ -40,7 +40,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#060D1A] border-t border-[#D4AF37]/10">
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left">
         {/* Brand */}
         <div className="space-y-5 flex flex-col items-center md:items-start">
           <Link to="/" className="flex items-center justify-center md:justify-start gap-2.5 group">
@@ -156,7 +156,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-[#D4AF37]/10 py-5 px-4 sm:px-6">
+      <div className="border-t border-[#D4AF37]/10 py-5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#475569] text-center md:text-left">
           <p>© 2025 Grand Luxe Hotel & Restaurant. All rights reserved.</p>
           <div className="flex flex-wrap justify-center md:justify-end gap-5">

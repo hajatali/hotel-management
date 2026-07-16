@@ -17,7 +17,7 @@ export default function Reservation() {
   return (
     <div className="bg-[#0B1120] pt-28 min-h-screen">
       {/* Hero */}
-      <section className="relative py-16 px-4 sm:px-6 lg:px-8">
+      <section className="relative py-20 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80" alt="Reservation" className="w-full h-full object-cover opacity-15" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/60 to-[#0B1120]" />
@@ -33,8 +33,8 @@ export default function Reservation() {
         </div>
       </section>
 
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto">
+      <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
           <AnimatePresence mode="wait">
             {!submitted ? (
               <motion.div

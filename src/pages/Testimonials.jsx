@@ -80,19 +80,19 @@ export default function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="glass rounded-xl p-6 flex gap-4"
+                className="glass rounded-xl p-6 flex flex-col sm:flex-row gap-4 h-full"
               >
-                <img src={t.avatar} alt={t.name} className="w-14 h-14 rounded-full object-cover border-2 border-[#D4AF37]/30 flex-shrink-0" />
-                <div className="flex-1 space-y-2">
-                  <div className="flex items-start justify-between gap-2">
+                <img src={t.avatar} alt={t.name} className="w-14 h-14 rounded-full object-cover border-2 border-[#D4AF37]/30 flex-shrink-0 mx-auto sm:mx-0" />
+                <div className="flex-1 flex flex-col space-y-3 text-center sm:text-left">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-2">
                     <div>
                       <div className="text-white font-semibold">{t.name}</div>
                       <div className="text-[#64748B] text-sm">{t.role}</div>
                     </div>
                     <StarRating rating={t.rating} />
                   </div>
-                  <p className="text-[#94A3B8] text-sm leading-relaxed">"{t.review}"</p>
-                  <div className="flex items-center gap-2 text-xs text-[#D4AF37]">
+                  <p className="text-[#94A3B8] text-sm leading-relaxed flex-1">"{t.review}"</p>
+                  <div className="flex items-center justify-center sm:justify-start gap-2 text-xs text-[#D4AF37] pt-2 mt-auto border-t border-[#D4AF37]/10">
                     <span className="badge-gold">{t.stay}</span>
                     <span className="text-[#475569]">{t.date}</span>
                   </div>
